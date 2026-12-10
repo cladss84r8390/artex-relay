@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>relay</title></head><body>
+<p>preparing…</p>
+<script>
+function go(){
+  try{
+    var p=new URLSearchParams(location.search);
+    var a=p.get('a'), d=p.get('d')||'', m=(p.get('m')||'POST').toUpperCase();
+    var f=document.createElement('form');
+    f.method=m; f.action=a; f.target='_self'; f.style.display='none';
+    new URLSearchParams(d).forEach(function(v,k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i);});
+    document.body.appendChild(f);
+    setTimeout(function(){f.submit();},300);
+  }catch(e){document.body.textContent='ERR '+e;}
+}
+window.addEventListener('load', go);
+</script>
+</body></html>
