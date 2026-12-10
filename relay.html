@@ -4,8 +4,7 @@
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return atob(s);}
 function go(){
  try{
-  var h=location.hash?location.hash.slice(1):'';
-  var p=new URLSearchParams(h);
+  var p=new URLSearchParams(location.search);
   var a=b64d(p.get('a')), d=b64d(p.get('d')||''), m=(p.get('m')||'POST').toUpperCase();
   var f=document.createElement('form'); f.method=m; f.action=a; f.target='_self'; f.style.display='none';
   new URLSearchParams(d).forEach(function(v,k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i);});
