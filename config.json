@@ -1,7 +1,9 @@
 {
  "timeout": 60,
  "steps": [
-  {"name":"get","method":"GET","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx"},
-  {"name":"post","method":"POST","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx","form":{"RadioButtonListTipoPesquisa":"Emissao","TxtDataInicial":"2020-01-01","TxtDataFinal":"2020-12-31","rblTpPessoa":"PJ","TxtCpfCnpjCod":"33000167000101","BtnConsultarPFPJ":"Consultar"}}
+  {"name":"g","method":"GET","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx"},
+  {"name":"p_valid","method":"POST","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx","unset":["BtnConsultarPFPJ","BtnPesquisarIE","_ctl9"],"form":{"__EVENTTARGET":"BtnConsultarPFPJ","__EVENTARGUMENT":"","RadioButtonListTipoPesquisa":"Emissao","TxtDataInicial":"2020-01-01","TxtDataFinal":"2020-12-31","rblTpPessoa":"PJ","TxtCpfCnpjCod":"33000167000101"}},
+  {"name":"p_invalid","method":"POST","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx","unset":["BtnConsultarPFPJ","BtnPesquisarIE","_ctl9"],"form":{"__EVENTTARGET":"BtnConsultarPFPJ","__EVENTARGUMENT":"","RadioButtonListTipoPesquisa":"Emissao","TxtDataInicial":"2020-01-01","TxtDataFinal":"2020-12-31","rblTpPessoa":"PJ","TxtCpfCnpjCod":"1"}},
+  {"name":"p_datefmt","method":"POST","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx","unset":["BtnConsultarPFPJ","BtnPesquisarIE","_ctl9"],"form":{"__EVENTTARGET":"BtnConsultarPFPJ","__EVENTARGUMENT":"","RadioButtonListTipoPesquisa":"Emissao","TxtDataInicial":"01/01/2020","TxtDataFinal":"31/12/2020","rblTpPessoa":"PJ","TxtCpfCnpjCod":"33000167000101"}}
  ]
 }
