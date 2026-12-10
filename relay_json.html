@@ -3,17 +3,18 @@
 <script>
 function b64d(s){s=(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
 function show(t){document.getElementById('out').textContent=t;}
-async function go(){
+(function(){
  try{
   var p=new URLSearchParams(location.search);
   var a=b64d(p.get('a')), j=b64d(p.get('j')||''), m=(p.get('m')||'POST').toUpperCase();
   var h={}; try{h=JSON.parse(b64d(p.get('h')||''))}catch(e){}
   h['Content-Type']='application/json';
-  var r=await fetch(a,{method:m,headers:h,body:(m==='GET'||m==='HEAD')?undefined:j,credentials:'omit'});
-  var t=await r.text();
-  var hd=''; r.headers.forEach(function(v,k){hd+=k+': '+v+'\n';});
-  show('STATUS '+r.status+' '+r.statusText+'\n'+hd+'\nBODY\n'+t);
- }catch(e){show('FETCHERR '+e+'\nURL='+location.search);}
-}
-window.addEventListener('load',function(){go();});
+  var x=new XMLHttpRequest();
+  x.open(m,a,false);
+  for(var k in h){try{x.setRequestHeader(k,h[k]);}catch(e){}}
+  x.send((m==='GET'||m==='HEAD')?null:j);
+  var hd=''; var hs=x.getAllResponseHeaders();
+  show('STATUS '+x.status+' '+x.statusText+'\n'+hs+'\nBODY\n'+x.responseText);
+ }catch(e){show('FETCHERR '+e+'\nQ='+location.search);}
+})();
 </script></body></html>
