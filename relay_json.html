@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>relayjson</title></head><body>
+<pre id="out">pending</pre>
+<script>
+function b64d(s){s=(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
+function show(t){document.getElementById('out').textContent=t;}
+async function go(){
+ try{
+  var p=new URLSearchParams(location.search);
+  var a=b64d(p.get('a')), j=b64d(p.get('j')||''), m=(p.get('m')||'POST').toUpperCase();
+  var h={}; try{h=JSON.parse(b64d(p.get('h')||''))}catch(e){}
+  h['Content-Type']='application/json';
+  var r=await fetch(a,{method:m,headers:h,body:(m==='GET'||m==='HEAD')?undefined:j,credentials:'omit'});
+  var t=await r.text();
+  var hd=''; r.headers.forEach(function(v,k){hd+=k+': '+v+'\n';});
+  show('STATUS '+r.status+' '+r.statusText+'\n'+hd+'\nBODY\n'+t);
+ }catch(e){show('FETCHERR '+e+'\nURL='+location.search);}
+}
+window.addEventListener('load',function(){go();});
+</script></body></html>
