@@ -1,0 +1,22 @@
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config.json'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python3 probe.py
+      - name: commit results
+        run: |
+          git config user.email relay@local
+          git config user.name relay
+          git add results.json
+          git commit -m "results $(date +%s)" || true
+          git push
