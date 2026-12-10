@@ -1,0 +1,7 @@
+{
+ "timeout": 60,
+ "steps": [
+  {"name":"get","method":"GET","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx"},
+  {"name":"post","method":"POST","url":"https://cvmweb.cvm.gov.br/SWB/Sistemas/SAR/Certidoes/ConsultarCND.aspx","form":{"RadioButtonListTipoPesquisa":"Emissao","TxtDataInicial":"2020-01-01","TxtDataFinal":"2020-12-31","rblTpPessoa":"PJ","TxtCpfCnpjCod":"33000167000101","BtnConsultarPFPJ":"Consultar"}}
+ ]
+}
